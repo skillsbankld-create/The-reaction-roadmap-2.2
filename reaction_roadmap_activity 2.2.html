@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reaction Roadmap - Round 2 | Skills Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f8fc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #080928;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #080928 0%, #1a1d4a 100%);
+            color: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Score Strip */
+        .score-strip {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.25rem 1.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .score-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .score-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #080928;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem 1.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .progress-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            background: #e8eaf0;
+            height: 8px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #080928 0%, #1a1d4a 100%);
+            height: 100%;
+            transition: width 0.4s ease;
+            border-radius: 8px;
+        }
+
+        /* Scenario Card */
+        .scenario-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .scenario-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 2px solid #f7f8fc;
+        }
+
+        .scenario-number {
+            background: #080928;
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .scenario-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #080928;
+        }
+
+        .speaker-tag {
+            display: inline-block;
+            background: #f7f8fc;
+            color: #080928;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .dialogue-box {
+            background: #f7f8fc;
+            border-left: 4px solid #080928;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-style: italic;
+            color: #333;
+        }
+
+        .choices-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #080928;
+            margin-bottom: 1rem;
+        }
+
+        /* Choice Buttons */
+        .choice-btn {
+            width: 100%;
+            background: #fff;
+            border: 2px solid #e8eaf0;
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            border-color: #080928;
+            box-shadow: 0 4px 12px rgba(8,9,40,0.15);
+            transform: translateY(-2px);
+        }
+
+        .choice-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .choice-btn.selected-correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .choice-btn.selected-neutral {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        .choice-btn.selected-wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .choice-label {
+            font-weight: 600;
+            color: #080928;
+            margin-right: 0.5rem;
+        }
+
+        /* Consequence Box */
+        .consequence-box {
+            background: #f7f8fc;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            display: none;
+            animation: slideDown 0.4s ease;
+        }
+
+        .consequence-box.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .consequence-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: #080928;
+        }
+
+        .consequence-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .points-badge {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+        }
+
+        .points-badge.positive {
+            background: #d4edda;
+            color: #28a745;
+        }
+
+        .points-badge.neutral {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .points-badge.negative {
+            background: #f8d7da;
+            color: #dc3545;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: #080928;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .action-btn.show {
+            display: inline-block;
+        }
+
+        .action-btn:hover {
+            background: #1a1d4a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(8,9,40,0.3);
+        }
+
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .result-screen.show {
+            display: block;
+        }
+
+        .result-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #080928;
+            margin-bottom: 1rem;
+        }
+
+        .result-message {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #080928;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .scenario-card {
+                padding: 1.75rem;
+            }
+
+            .score-strip {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .choice-btn {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="80" height="80" fill="#fff"/>
+                <rect x="60" y="10" width="30" height="30" fill="#080928"/>
+            </svg>
+            <div class="logo-text">
+                <span>SKILLS</span>
+                <span>BANK</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>The Reaction Roadmap - Round 2</h1>
+        <p>Navigate challenging workplace scenarios by choosing the most constructive response. Your choices will determine the outcomes.</p>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Score Strip -->
+        <div class="score-strip">
+            <div class="score-item">
+                <div class="score-label">Current Score</div>
+                <div class="score-value" id="currentScore">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Total Possible</div>
+                <div class="score-value">15</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-label">Scenario <span id="currentScenario">1</span> of 15</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 6.67%;"></div>
+            </div>
+        </div>
+
+        <!-- Scenario Container -->
+        <div id="scenarioContainer"></div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="result-card">
+                <div class="result-icon" id="resultIcon">🎯</div>
+                <div class="result-score"><span id="finalScore">0</span> / 15</div>
+                <div class="result-message" id="resultMessage"></div>
+                <button class="action-btn show" onclick="restartActivity()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        © 2026 Skills Bank · Transformative Training Solutions · <a href="https://skillsbankme.com" target="_blank">skillsbankme.com</a>
+    </footer>
+
+    <script>
+        // Scenarios Data
+        const scenarios = [
+            {
+                number: 11,
+                title: "Employee Dissatisfaction",
+                speaker: "Employee",
+                dialogue: "Honestly, this project is draining me—I'm exhausted.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "We all feel pressure, just deal with it.",
+                        consequence: "The employee withdraws emotionally, productivity drops, and team morale is negatively affected.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Take a break, we can talk about it later.",
+                        consequence: "Employee dissatisfaction grows, leading to visible disengagement and increased absenteeism.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "What specifically about the project is most challenging for you?",
+                        consequence: "You identify root causes of dissatisfaction, create an actionable plan, and significantly boost employee morale and productivity.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 12,
+                title: "Difficult Senior Stakeholder",
+                speaker: "Senior Stakeholder",
+                dialogue: "I don't understand your proposal; it's overly complicated.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "The proposal is clear; maybe you're misunderstanding it.",
+                        consequence: "Stakeholder becomes resistant, complicating future project approvals and causing delays.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Okay, we'll just simplify it and resubmit.",
+                        consequence: "Project adjustments weaken the original proposal, negatively affecting its effectiveness and stakeholder confidence.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Could we pinpoint exactly which elements you find complicated?",
+                        consequence: "Stakeholder feedback is precisely addressed, resulting in full support and improved project outcomes.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 13,
+                title: "Cross-departmental Responsibility Dispute",
+                speaker: "Other Dept. Manager",
+                dialogue: "This issue clearly belongs to your team.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "Absolutely not, that's clearly your team's role.",
+                        consequence: "Departments remain divided; responsibility confusion escalates, causing project delays and ongoing conflict.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Fine, we'll take care of it.",
+                        consequence: "Your team unfairly shoulders extra workload, causing resentment and lowered morale.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Perhaps we can clarify our roles together to avoid future confusion.",
+                        consequence: "Clear responsibilities are agreed upon, permanently reducing misunderstandings and improving cross-departmental efficiency.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 14,
+                title: "Budget Pushback from Finance",
+                speaker: "Finance Manager",
+                dialogue: "Your department consistently overspends; we can't keep allowing this.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "If you want results, you need to invest.",
+                        consequence: "Finance implements stricter controls, negatively affecting your department's future resource flexibility.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "We'll cut back immediately.",
+                        consequence: "Your projects suffer from insufficient resources, negatively impacting departmental performance.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Let's analyze the spending together to identify exactly where adjustments can be made.",
+                        consequence: "Collaborative budgeting solutions are implemented, balancing financial constraints and departmental needs effectively.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 15,
+                title: "Critical Team Member Threatening Resignation",
+                speaker: "Employee",
+                dialogue: "I might leave if conditions don't change.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "You can't threaten me; do what you must.",
+                        consequence: "Employee resigns or becomes disengaged, negatively affecting team morale and output.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Let's not talk about this now.",
+                        consequence: "Issue remains unresolved, employee's performance and motivation decline further.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Can we openly discuss which specific changes would make a difference for you?",
+                        consequence: "Employee commits to stay after key concerns are acknowledged and addressed proactively.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 16,
+                title: "Vague Senior Management Directive",
+                speaker: "Senior Manager",
+                dialogue: "We just need better teamwork overall.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "We already collaborate well.",
+                        consequence: "Senior manager reduces trust and communication, creating persistent ambiguity and tension.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Alright, we'll try to improve.",
+                        consequence: "Your team struggles with unclear expectations, leading to inconsistent performance.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Could you specify particular aspects where teamwork should improve?",
+                        consequence: "Clarity is gained on specific improvement areas, positively impacting overall teamwork and performance.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 17,
+                title: "Overly Competitive Peer",
+                speaker: "Peer",
+                dialogue: "I heard your team struggled last quarter. My team crushed it.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "Actually, our team performed fine. Check your facts.",
+                        consequence: "Competitiveness escalates, leading to tension and reduced cooperation.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Good for you.",
+                        consequence: "Your team's contributions remain overlooked, leading to decreased motivation and performance.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "That's impressive. I'd appreciate hearing what strategies your team found effective.",
+                        consequence: "Collaboration is strengthened through sharing of best practices, improving relationships and productivity across teams.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 18,
+                title: "Cross-Departmental Communication Breakdown",
+                speaker: "Other Dept. Manager",
+                dialogue: "Nobody told us about these changes.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "We did inform you; maybe pay closer attention.",
+                        consequence: "Communication further deteriorates; both teams become defensive, reducing future cooperation.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Sorry, maybe we forgot.",
+                        consequence: "Miscommunication persists, leading to project delays and ongoing confusion.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "There might've been a miscommunication; let's establish clearer information-sharing practices.",
+                        consequence: "New communication processes implemented, significantly reducing misunderstandings and improving efficiency.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 19,
+                title: "Team Resistance to Change",
+                speaker: "Employee",
+                dialogue: "These constant changes are unnecessary and disruptive.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "Changes are mandatory, adapt or reconsider your role.",
+                        consequence: "Resistance hardens, significantly decreasing employee buy-in and morale.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "We'll hold off changes temporarily.",
+                        consequence: "Change initiative stalls, hindering needed progress and innovation.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Let's discuss openly why changes feel disruptive and how we might ease the transition.",
+                        consequence: "Employees actively participate in shaping changes, improving acceptance and successful implementation.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 20,
+                title: "Excessive Senior Management Oversight",
+                speaker: "Senior Manager",
+                dialogue: "I'll need updates daily from now on.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "That's excessive; trust us more.",
+                        consequence: "Management oversight intensifies, creating increased pressure and distrust.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Okay, we'll comply.",
+                        consequence: "Oversight negatively impacts team autonomy, morale, and productivity.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Could we discuss the concerns prompting daily updates, so we address them proactively?",
+                        consequence: "Clear communication alleviates management's concerns, significantly reducing oversight and increasing autonomy.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 21,
+                title: "Negative Feedback Resistance (Subordinate)",
+                speaker: "Employee",
+                dialogue: "I don't agree with your feedback; it feels unfair.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "You need to accept it.",
+                        consequence: "Employee trust and openness decline sharply, negatively impacting the relationship.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Okay, we'll revisit later.",
+                        consequence: "Performance issues remain unresolved, affecting team outcomes.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Could you share more about what specifically seems unfair to you?",
+                        consequence: "Feedback clarified and accepted constructively, improving performance and relationships.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 22,
+                title: "Unrealistic Expectation from Senior Executive",
+                speaker: "Senior Executive",
+                dialogue: "Deliver the project one month early, no excuses.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "That's not realistic.",
+                        consequence: "Senior executive becomes combative, increasing pressure and tension.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "We'll try our best.",
+                        consequence: "Team struggles under unrealistic expectations, negatively affecting morale and outcomes.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Could we review together what's driving the earlier deadline to see how we can realistically respond?",
+                        consequence: "Realistic expectations clearly established, enabling your team to succeed without undue pressure.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 23,
+                title: "Lack of Recognition from Peer Manager",
+                speaker: "Peer",
+                dialogue: "I achieved great results again this quarter. (Ignoring your contributions.)",
+                choices: [
+                    {
+                        label: "A",
+                        text: "Actually, my team contributed significantly.",
+                        consequence: "Peer resists acknowledging your team, increasing inter-team tension.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Nice job.",
+                        consequence: "Your team remains unrecognized, negatively impacting their morale.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "That's great. It might help both our teams to highlight how collaboration played a part in your success.",
+                        consequence: "Collaboration highlighted, significantly improving mutual recognition and team motivation.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 24,
+                title: "Unclear Project Ownership (Cross-departmental)",
+                speaker: "Other Dept. Manager",
+                dialogue: "I assumed your team was managing this.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "You assumed wrong.",
+                        consequence: "Departmental conflict increases, causing delays and reduced productivity.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "We'll just take it on.",
+                        consequence: "Your team bears additional workload, negatively affecting morale.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "Let's clarify our responsibilities explicitly to avoid future misunderstandings.",
+                        consequence: "Project roles clarified collaboratively, increasing clarity and productivity.",
+                        points: 1
+                    }
+                ]
+            },
+            {
+                number: 25,
+                title: "Employee Raising a Sensitive Complaint",
+                speaker: "Employee",
+                dialogue: "There's favoritism happening on this team.",
+                choices: [
+                    {
+                        label: "A",
+                        text: "That's a serious accusation—be careful.",
+                        consequence: "Employee escalates concern externally, damaging team reputation.",
+                        points: -1
+                    },
+                    {
+                        label: "B",
+                        text: "Let's not jump to conclusions.",
+                        consequence: "Issue festers unresolved, morale and trust decline significantly.",
+                        points: 0
+                    },
+                    {
+                        label: "C",
+                        text: "I'd like to understand clearly what you're observing that led you to this conclusion.",
+                        consequence: "Employee concerns are thoroughly investigated and addressed, greatly restoring trust and team harmony.",
+                        points: 1
+                    }
+                ]
+            }
+        ];
+
+        // Game State
+        let currentScenarioIndex = 0;
+        let totalScore = 0;
+        let answered = false;
+
+        // Initialize
+        function init() {
+            renderScenario();
+        }
+
+        // Render Current Scenario
+        function renderScenario() {
+            const scenario = scenarios[currentScenarioIndex];
+            const container = document.getElementById('scenarioContainer');
+            
+            container.innerHTML = `
+                <div class="scenario-card">
+                    <div class="scenario-header">
+                        <div class="scenario-number">${currentScenarioIndex + 1}</div>
+                        <div class="scenario-title">${scenario.title}</div>
+                    </div>
+                    
+                    <div class="speaker-tag">${scenario.speaker}</div>
+                    
+                    <div class="dialogue-box">
+                        "${scenario.dialogue}"
+                    </div>
+                    
+                    <div class="choices-label">Choose your response:</div>
+                    
+                    ${scenario.choices.map((choice, index) => `
+                        <button class="choice-btn" id="choice-${index}" onclick="selectChoice(${index})">
+                            <span class="choice-label">${choice.label}:</span> ${choice.text}
+                        </button>
+                        <div class="consequence-box" id="consequence-${index}">
+                            <div class="consequence-title">Consequence:</div>
+                            <div class="consequence-text">${choice.consequence}</div>
+                            <div class="points-badge ${choice.points > 0 ? 'positive' : choice.points < 0 ? 'negative' : 'neutral'}">
+                                ${choice.points > 0 ? '+' : ''}${choice.points} point${Math.abs(choice.points) !== 1 ? 's' : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    <button class="action-btn" id="nextBtn" onclick="nextScenario()">
+                        ${currentScenarioIndex < scenarios.length - 1 ? 'Next Scenario' : 'See My Results'}
+                    </button>
+                </div>
+            `;
+            
+            answered = false;
+            updateProgress();
+        }
+
+        // Handle Choice Selection
+        function selectChoice(choiceIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const scenario = scenarios[currentScenarioIndex];
+            const selectedChoice = scenario.choices[choiceIndex];
+            
+            // Update score
+            totalScore = Math.max(0, totalScore + selectedChoice.points);
+            document.getElementById('currentScore').textContent = totalScore;
+            
+            // Disable all choice buttons
+            scenario.choices.forEach((_, index) => {
+                const btn = document.getElementById(`choice-${index}`);
+                btn.disabled = true;
+            });
+            
+            // Highlight selected button
+            const selectedBtn = document.getElementById(`choice-${choiceIndex}`);
+            if (selectedChoice.points > 0) {
+                selectedBtn.classList.add('selected-correct');
+            } else if (selectedChoice.points === 0) {
+                selectedBtn.classList.add('selected-neutral');
+            } else {
+                selectedBtn.classList.add('selected-wrong');
+            }
+            
+            // Show consequence
+            const consequenceBox = document.getElementById(`consequence-${choiceIndex}`);
+            consequenceBox.classList.add('show');
+            
+            // Show next button
+            document.getElementById('nextBtn').classList.add('show');
+            
+            // Scroll to consequence
+            setTimeout(() => {
+                consequenceBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Move to Next Scenario
+        function nextScenario() {
+            if (!answered) return;
+            
+            currentScenarioIndex++;
+            
+            if (currentScenarioIndex < scenarios.length) {
+                renderScenario();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showResults();
+            }
+        }
+
+        // Update Progress
+        function updateProgress() {
+            document.getElementById('currentScenario').textContent = currentScenarioIndex + 1;
+            const progressPercent = ((currentScenarioIndex + 1) / scenarios.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+        }
+
+        // Show Results
+        function showResults() {
+            document.getElementById('scenarioContainer').style.display = 'none';
+            document.querySelector('.score-strip').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            
+            const resultScreen = document.getElementById('resultScreen');
+            const finalScore = document.getElementById('finalScore');
+            const resultMessage = document.getElementById('resultMessage');
+            const resultIcon = document.getElementById('resultIcon');
+            
+            finalScore.textContent = totalScore;
+            
+            // Determine result message and icon
+            if (totalScore >= 13) {
+                resultIcon.textContent = '🏆';
+                resultMessage.textContent = 'Outstanding! You demonstrated exceptional leadership and communication skills. Your constructive approach consistently created positive outcomes and strengthened relationships across all scenarios.';
+            } else if (totalScore >= 8) {
+                resultIcon.textContent = '👍';
+                resultMessage.textContent = 'Great work! You showed solid judgment in most situations. With a few refinements to your approach in challenging scenarios, you\'ll consistently achieve excellent outcomes.';
+            } else {
+                resultIcon.textContent = '💪';
+                resultMessage.textContent = 'Good effort! This exercise revealed valuable learning opportunities. Focus on asking clarifying questions, seeking to understand before responding, and finding collaborative solutions. Try again to improve your score!';
+            }
+            
+            resultScreen.classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Restart Activity
+        function restartActivity() {
+            currentScenarioIndex = 0;
+            totalScore = 0;
+            answered = false;
+            
+            document.getElementById('currentScore').textContent = '0';
+            document.getElementById('scenarioContainer').style.display = 'block';
+            document.querySelector('.score-strip').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.getElementById('resultScreen').classList.remove('show');
+            
+            renderScenario();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Start the activity
+        init();
+    </script>
+</body>
+</html>
